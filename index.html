@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter · Got a topic to share?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1226;--bg2:#141d3c;--ink:#fff;--mute:rgba(255,255,255,.68);--line:rgba(255,255,255,.22);--accent:#4a7bd0;--err:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(1200px 500px at 85% 110%,rgba(120,90,220,.28),transparent 60%),radial-gradient(900px 500px at 10% -10%,rgba(74,123,208,.18),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg) 60%);background-attachment:fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;
+background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 28%,#fff,transparent),radial-gradient(1px 1px at 77% 62%,#fff,transparent),radial-gradient(1px 1px at 90% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 90%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 55%,#fff,transparent),radial-gradient(1px 1px at 68% 88%,#fff,transparent)}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);margin:0 0 20px}
+h1{font-weight:300;font-size:clamp(26px,5vw,38px);letter-spacing:.22em;text-transform:uppercase;line-height:1.35;margin:0 0 28px}
+.intro{font-size:17px;line-height:1.7;color:var(--mute);font-weight:300;margin:0 0 14px}
+.intro strong{color:var(--ink);font-weight:600}
+form{margin-top:48px}
+.q{border-top:1px solid var(--line);padding:32px 0}
+.q h2{font-weight:300;font-size:14px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 20px}
+.q h2 i{font-style:normal;color:var(--err)}
+.choices{display:flex;gap:14px;flex-wrap:wrap}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label{cursor:pointer;min-width:130px;text-align:center;padding:14px 28px;border:1px solid var(--line);border-radius:999px;font-size:16px;letter-spacing:.08em;transition:all .2s;background:rgba(255,255,255,.03)}
+.choices label:hover{border-color:rgba(255,255,255,.55)}
+.choices input:checked+label{background:#fff;color:var(--bg);border-color:#fff;font-weight:600}
+.choices input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease,opacity .35s;opacity:0}
+.more.open{grid-template-rows:1fr;opacity:1}
+.more>div{overflow:hidden}
+textarea{width:100%;min-height:170px;resize:vertical;background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:300 16px/1.6 "Nunito Sans",system-ui,sans-serif;transition:border-color .2s}
+textarea::placeholder{color:rgba(255,255,255,.4)}
+textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,123,208,.25)}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.err{color:var(--err);font-size:14px;margin:14px 0 0;min-height:20px}
+.send{margin-top:8px;background:#fff;color:var(--bg);border:0;border-radius:999px;padding:16px 40px;font:600 14px "Nunito Sans",sans-serif;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:transform .15s,opacity .2s}
+.send:hover{transform:translateY(-1px)}
+.done{text-align:center;padding:72px 0}
+.done h2{font-weight:300;letter-spacing:.25em;text-transform:uppercase;font-size:24px;margin:0 0 16px}
+.done p{color:var(--mute);font-weight:300;font-size:17px;line-height:1.7;margin:0}
+.hidden{display:none!important}
+.trap{position:absolute;left:-9999px;opacity:0}
+.fallback{margin-top:36px;text-align:left;border-top:1px solid var(--line);padding-top:28px}
+.small{font-size:14px!important}
+.addr{font-size:15px!important;color:#fff!important;font-weight:600!important;margin:6px 0 14px!important;word-break:break-all}
+pre{white-space:pre-wrap;font:300 14px/1.6 "Nunito Sans",system-ui,sans-serif;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.again{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 22px;margin:0 8px 8px 0;font:400 12px "Nunito Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="wrap">
+  <p class="eyebrow">Monthly newsletter</p>
+  <h1>Share a topic<br>with us</h1>
+  <p class="intro">We'll be sending out a <strong>monthly newsletter</strong>, and we'd love to invite you to share any topics you'd like to see mentioned in it.</p>
+  <p class="intro">The newsletter is <strong>People First</strong>, so when you send us a topic, please keep people in mind: what might interest them, and how it could help them.</p>
+
+  <form id="form" novalidate>
+    <input class="trap" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="q">
+      <h2><label for="what">What would you like us to cover?</label> <i>*</i></h2>
+      <textarea id="what" name="what" maxlength="4000" placeholder="What is the topic you'd like us to mention?"></textarea>
+      <p class="hint">Think about the people reading: what would they find useful?</p>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="send" id="send" type="submit">Send</button>
+  </form>
+
+  <section class="done hidden" id="done">
+    <h2>Almost there</h2>
+    <p>An email with your answer just popped open.<br><strong style="color:#fff;font-weight:600">Hit "Send" to finish. We can't read minds (yet).</strong></p>
+    <div class="fallback">
+      <p class="small">Nothing opened? No worries. Copy the text below and send it to:</p>
+      <p class="addr" id="addr"></p>
+      <pre id="preview"></pre>
+      <button class="again" id="copyBtn" type="button">Copy text</button>
+      <button class="again" id="mailAgain" type="button">Open email again</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Recipients (separate several addresses with commas). Change them here whenever needed.
+const RECIPIENTS = ["andrea.lagosvaquerizo@external.stellantis.com"];
+
+const $=i=>document.getElementById(i);
+const form=$("form"),what=$("what"),err=$("err");
+let mailto="",copyText="";
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();err.textContent="";
+  if($("website").value)return; // anti-spam: bots fill this hidden field
+  const text=what.value.trim();
+  if(!text){err.textContent="Tell us a bit about your topic before sending.";what.focus();return}
+  const month=new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  const subject="Newsletter topic – "+month;
+  const body="What would you like us to cover?\n\n"+text;
+  mailto="mailto:"+RECIPIENTS.join(",")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  copyText="Subject: "+subject+"\n\n"+body;
+  $("addr").textContent=RECIPIENTS.join(", ");
+  $("preview").textContent=copyText;
+  form.classList.add("hidden");$("done").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  window.location.href=mailto;
+});
+$("mailAgain").addEventListener("click",()=>{window.location.href=mailto});
+$("copyBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(copyText);$("copyBtn").textContent="Copied!"}catch(_){$("copyBtn").textContent="Select and copy the text"}
+});
+</script>
+</body>
+</html>
